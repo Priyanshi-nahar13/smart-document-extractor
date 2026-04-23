@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart OCR Extractor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1e1e2f, #2b2b45);
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: #2f2f4f;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 900px;
+            margin: auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            margin: 15px 0;
+        }
+
+        button {
+            background: #6c63ff;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5751d6;
+        }
+
+        .output {
+            margin-top: 20px;
+            text-align: left;
+            background: #1e1e2f;
+            padding: 20px;
+            border-radius: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            overflow-x: auto;
+       }
+
+        mark {
+            background-color: #ffcc00;
+            color: black;
+            padding: 2px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📄 Smart OCR Extractor</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <br>
+        <button type="submit">Extract Text</button>
+    </form>
+
+    {% if text %}
+    <div class="output">
+        
+        <h3>📌 Summary</h3>
+        <p>{{ summary }}</p>
+
+        <h3>📊 Extracted Data</h3>
+        <pre>{{ data }}</pre>
+
+        <h3>📝 Extracted Text (Highlighted)</h3>
+        <pre>{{ text|safe }}</pre>
+
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
